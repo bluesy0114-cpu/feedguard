@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — FeedGuard</title>
+<meta name="description" content="FeedGuard Starter: $19 per month for up to 500 products checked daily, with price, stock and dead-link alerts. 14-day money-back guarantee.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 4 6v6.2c0 4.4 3.2 7.7 8 9.3 4.8-1.6 8-4.9 8-9.3V6l-8-3.5Z" stroke="#6d8bff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8.2 12.2l2.5 2.5 5-5.2" stroke="#35d07f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      FeedGuard
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/pricing">Pricing</a>
+      <a href="/#checks">What we check</a>
+      <a class="nav-cta" href="/#scan">Free scan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="block" style="border-top:0;padding-top:64px">
+    <div class="wrap">
+      <h2>One plan. Everything watched.</h2>
+      <p class="section-lede">Start with the free scan. When you want every product checked every day, the Starter plan is $19 a month.</p>
+
+      <div class="grid-3" style="align-items:start">
+        <div class="card">
+          <h3 style="margin-bottom:6px">Free scan</h3>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;margin-bottom:10px">$0</div>
+          <p>Ten products checked against their live pages, whenever you ask. No account required.</p>
+          <ul class="checks" style="margin-top:18px;margin-bottom:0">
+            <li>10 products per scan</li>
+            <li>Price, stock and dead-link checks</li>
+            <li>Shopify stores and XML / CSV feeds</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color:#33406e;background:var(--panel-2)">
+          <h3 style="margin-bottom:6px">Starter</h3>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;margin-bottom:2px">$19 <span style="font-size:14px;font-weight:500;color:var(--muted-2)">/ month</span></div>
+          <p>Every product, every day, with an email the moment something breaks.</p>
+          <ul class="checks" style="margin-top:18px;margin-bottom:18px">
+            <li>Up to 500 products checked daily</li>
+            <li>Price, stock and dead-link checks</li>
+            <li>Email alert when a product fails</li>
+            <li>Daily summary of what is still failing</li>
+            <li>14-day money-back guarantee</li>
+          </ul>
+          <a class="btn" href="/#early" style="width:100%">Get early access</a>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:6px">Larger catalogue</h3>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;margin-bottom:10px">Talk</div>
+          <p>Running more than 500 products across several stores? Tell us the catalogue size and we will price it.</p>
+          <p style="margin-top:14px"><a href="mailto:bluesy0114@gmail.com">bluesy0114@gmail.com</a></p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:64px">Questions</h2>
+      <details class="faq">
+        <summary>What do I paste in the scanner?</summary>
+        <p>A Shopify store domain (we read the public <code>/products.json</code> feed) or the public URL of a Google Shopping XML feed, CSV or TSV file. FeedGuard reads only what any visitor can see, and never asks for an admin login.</p>
+      </details>
+      <details class="faq">
+        <summary>Does FeedGuard fix the errors for me?</summary>
+        <p>No. It tells you which product is wrong, what the feed says, what the live page says, and how far apart they are, so you can fix it in your feed app or theme. Automatic fixes are not part of this version.</p>
+      </details>
+      <details class="faq">
+        <summary>How often does the paid plan check?</summary>
+        <p>Once a day for every product in the catalogue. When a product fails, the alert email goes out at the end of that run and the product stays on the daily summary until it passes again.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I pay, and who handles tax?</summary>
+        <p>Payments are processed by Paddle.com Market Ltd, which acts as the merchant of record. Paddle handles card processing, invoices, VAT and sales tax, and appears on your card statement as PADDLE.NET or PADDLE.COM.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I cancel?</summary>
+        <p>Yes, any time, from the link in your receipt or by emailing us. The subscription stops at the end of the period you have paid for, and the first 14 days are refundable in full — see the <a href="/refund">Refund Policy</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="early">
+    <div class="wrap">
+      <div class="band">
+        <h2>Early access</h2>
+        <p>We are opening a small number of accounts while billing is being finalised. Leave your email and we will send your invite first — with the first month free.</p>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label class="sr-only" for="lead-email">Email address</label>
+          <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@yourstore.com" required>
+          <button class="btn" type="submit" id="lead-btn">Join the list</button>
+        </form>
+        <div class="lead-msg" id="lead-msg" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5 4 6v6.2c0 4.4 3.2 7.7 8 9.3 4.8-1.6 8-4.9 8-9.3V6l-8-3.5Z" stroke="#6d8bff" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8.2 12.2l2.5 2.5 5-5.2" stroke="#35d07f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          FeedGuard
+        </a>
+        <p>Product feed monitoring for Shopify and ecommerce merchants. Built and run by an independent developer in Incheon, Republic of Korea.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/pricing">Pricing</a>
+          <a href="/#checks">What we check</a>
+          <a href="/#scan">Free scan</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:bluesy0114@gmail.com">bluesy0114@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 FeedGuard</span>
+      <span>Payments are processed by Paddle.com Market Ltd as Merchant of Record.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

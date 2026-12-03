@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeedGuard — Catch feed errors before Google does</title>
+<meta name="description" content="Paste your Shopify store or product feed. FeedGuard compares ten products with their live pages and shows the price, stock and dead-link errors that get items disapproved in Google Merchant Center.">
+<meta property="og:title" content="FeedGuard — Catch feed errors before Google does">
+<meta property="og:description" content="Free 10-product scan: price mismatch, stock mismatch and dead landing pages, checked against the live product page.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 4 6v6.2c0 4.4 3.2 7.7 8 9.3 4.8-1.6 8-4.9 8-9.3V6l-8-3.5Z" stroke="#6d8bff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8.2 12.2l2.5 2.5 5-5.2" stroke="#35d07f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      FeedGuard
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/pricing">Pricing</a>
+      <a href="/#checks">What we check</a>
+      <a class="nav-cta" href="#scan">Free scan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span> Google Merchant Center · product feed monitoring</span>
+      <h1>Catch feed errors<br>before Google does.</h1>
+      <p class="lede">
+        Paste your Shopify store or product feed. FeedGuard checks up to <strong>10 products against their live pages</strong> —
+        price, stock and dead links — and shows what Merchant Center will flag, in about twenty seconds.
+      </p>
+
+      <div class="scan-box" id="scan">
+        <form class="scan-form" id="scan-form" novalidate>
+          <label class="sr-only" for="store-input">Store domain or feed URL</label>
+          <input id="store-input" name="store" type="text" inputmode="url" autocomplete="url" spellcheck="false"
+                 placeholder="yourstore.com or a feed URL" aria-describedby="scan-meta">
+          <button class="btn" type="submit" id="scan-btn">Run free scan</button>
+        </form>
+        <div class="form-meta" id="scan-meta">
+          <span>Free</span><span class="sep">·</span><span>10 products</span><span class="sep">·</span><span>No sign-up</span>
+        </div>
+        <div class="examples">
+          <span>Try:</span>
+          <button class="chip" type="button" data-example="allbirds.com">allbirds.com</button>
+          <button class="chip" type="button" data-example="kyliecosmetics.com">kyliecosmetics.com</button>
+          <button class="chip" type="button" data-example="fashionnova.com">fashionnova.com</button>
+        </div>
+      </div>
+
+      <div class="results" id="results" aria-live="polite">
+        <div class="result-card" id="result-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="checks">
+    <div class="wrap">
+      <h2>Three errors that quietly switch your ads off</h2>
+      <p class="section-lede">Merchant Center takes a disapproved item out of shopping results until the landing page and the feed agree again. These are the three causes we look for on every scan.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Price mismatch</h3>
+          <p>The feed says one price, the landing page prints another. Google compares them on every crawl — a discount app or a currency switcher is usually behind it.</p>
+          <span class="tag">feed price vs page price</span>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Stock mismatch</h3>
+          <p>You are paying for clicks on an item that already sold out, or the page hides a product the feed still advertises as available.</p>
+          <span class="tag">feed availability vs page availability</span>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 1 0-5.7-5.7L11.4 6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 1 0 5.7 5.7l1.2-1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Dead landing page</h3>
+          <p>A deleted or unpublished product still sits in the feed. Every click lands on a 404, and the item is disapproved before you notice.</p>
+          <span class="tag">HTTP status on every sampled link</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <h2>Free to check. $19 a month to watch everything.</h2>
+      <p class="section-lede">The free scan samples ten products and runs when you ask. The paid plan checks every product every day and emails you the moment one breaks.</p>
+      <div class="price-card">
+        <span class="plan-name">Starter</span>
+        <div class="amount"><span class="num">$19</span><span class="per">/ month</span></div>
+        <p class="plan-note">For stores up to 500 products. Cancel any time.</p>
+        <ul class="checks">
+          <li>Up to 500 products checked every day</li>
+          <li>Price, stock and dead-link checks against the live page</li>
+          <li>Email alert the moment a product breaks</li>
+          <li>Daily summary with the products still failing</li>
+          <li>14-day money-back guarantee</li>
+        </ul>
+        <a class="btn" href="#early">Get early access</a>
+        <p class="fine">Checkout opens soon. Join the list and we will send your invite.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="early">
+    <div class="wrap">
+      <div class="band">
+        <h2>Early access</h2>
+        <p>We are opening a small number of accounts while we finish billing. Leave your email and we will send your invite first — with the first month free.</p>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label class="sr-only" for="lead-email">Email address</label>
+          <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@yourstore.com" required>
+          <button class="btn" type="submit" id="lead-btn">Join the list</button>
+        </form>
+        <div class="lead-msg" id="lead-msg" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5 4 6v6.2c0 4.4 3.2 7.7 8 9.3 4.8-1.6 8-4.9 8-9.3V6l-8-3.5Z" stroke="#6d8bff" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8.2 12.2l2.5 2.5 5-5.2" stroke="#35d07f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          FeedGuard
+        </a>
+        <p>Product feed monitoring for Shopify and ecommerce merchants. Built and run by an independent developer in Incheon, Republic of Korea.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/pricing">Pricing</a>
+          <a href="/#checks">What we check</a>
+          <a href="/#scan">Free scan</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:bluesy0114@gmail.com">bluesy0114@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 FeedGuard</span>
+      <span>Payments are processed by Paddle.com Market Ltd as Merchant of Record.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

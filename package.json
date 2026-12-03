@@ -1,0 +1,13 @@
+{
+  "name": "feedguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FeedGuard — product feed error monitor for Shopify and ecommerce merchants. Free 10-product scan; price, stock and dead-link checks against the live page.",
+  "scripts": {
+    "test": "node --test tests/",
+    "scan": "node scripts/scan.mjs",
+    "dev": "wrangler pages dev public --d1 DB=feedguard --local"
+  },
+  "license": "UNLICENSED"
+}

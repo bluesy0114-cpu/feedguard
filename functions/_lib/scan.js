@@ -37,6 +37,23 @@ function normalizeInput(raw) {
   return url;
 }
 
+/** A feed usually lives on an export domain; the merchant is the host its products point to. */
+function merchantHost(items, fallback) {
+  const counts = new Map();
+  for (const item of items) {
+    if (!item.link) continue;
+    try {
+      const h = new URL(item.link).hostname.replace(/^www\./, "");
+      counts.set(h, (counts.get(h) || 0) + 1);
+    } catch {
+      /* ignore a malformed link */
+    }
+  }
+  let best = null;
+  for (const [h, n] of counts) if (!best || n > best[1]) best = [h, n];
+  return best ? best[0] : fallback;
+}
+
 async function timedFetch(fetchImpl, url, accept = "*/*") {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -75,7 +92,7 @@ export async function resolveSource(input, fetchImpl = fetch) {
     if (!parsed.items.length) {
       throw new ScanError("feed_empty", "The feed loaded but no products could be read from it.", "Supported: Google Shopping XML, CSV/TSV with a link and price column.");
     }
-    return { kind: parsed.type, feedUrl: url.toString(), store: host, items: parsed.items, total: parsed.items.length };
+    return { kind: parsed.type, feedUrl: url.toString(), store: merchantHost(parsed.items, host), items: parsed.items, total: parsed.items.length };
   }
 
   // A Shopify store domain (or a pasted /products.json).

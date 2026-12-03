@@ -106,11 +106,12 @@
       ? "No feed errors in this sample."
       : issueCount + (issueCount === 1 ? " product needs attention." : " products need attention.");
 
+    var timeUtc = new Date(data.scannedAt).toISOString().slice(11, 16) + " UTC";
     results.classList.add("is-open");
     card.innerHTML =
       '<div class="result-head">' +
         '<div><div class="result-store">' + esc(source.store || "") + '</div><div class="result-sub">' +
-          esc(checkedLabel) + " · " + esc((source.kind || "").toUpperCase()) + " · " + esc(new Date(data.scannedAt).toISOString().slice(11, 16)) + " UTC</div></div>" +
+          esc(checkedLabel) + " · " + esc((source.kind || "").toUpperCase()) + ' · <span class="nw">' + esc(timeUtc) + "</span></div></div>" +
         '<div class="score"><div><div class="score-num" style="color:' + color + '">' + score + '<span style="font-size:13px;color:var(--muted-2);font-weight:500">/100</span></div>' +
         '<div class="score-label">Feed health</div></div>' +
         '<div class="score-bar"><span style="width:' + score + "%;background:" + color + '"></span></div></div>' +

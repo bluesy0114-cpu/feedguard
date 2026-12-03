@@ -64,6 +64,9 @@ Export before the 90-day scan-log cleanup if the numbers are ever needed for rep
    domains, then update `sitemap.xml`, `robots.txt` and the canonical links.
 5. **Store onboarding** — today a paid account has nowhere to register its feed. This is the
    first thing the paid plan needs.
+6. **Abuse guard** — `/api/scan` has no per-IP limit. One script could use up the day's request
+   budget. Fix with a D1 counter keyed by a hashed IP (20 scans/hour) or a Cloudflare Turnstile
+   check before the free tool is promoted anywhere.
 
 ## Copy that must stay true
 

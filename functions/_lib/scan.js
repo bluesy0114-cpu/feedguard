@@ -182,7 +182,7 @@ function judgeProduct(feedItem, pageFacts, pageStatus) {
       code: "price_mismatch",
       severity: price.severity,
       label: "Price mismatch",
-      detail: `feed ${fmtMoney(feedItem.price, feedItem.currency)} vs page ${fmtMoney(pageFacts.price, pageFacts.currency)} (${price.diff > 0 ? "+" : ""}${price.diff}, ${pct}%)`,
+      detail: `feed ${fmtMoney(feedItem.price, feedItem.currency)} vs page ${fmtMoney(pageFacts.price, pageFacts.currency)} (${price.diff > 0 ? "+" : "\u2212"}${Math.abs(price.diff).toFixed(2)}, ${pct}%)`,
     });
   }
 

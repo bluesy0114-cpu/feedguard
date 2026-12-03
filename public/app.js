@@ -111,7 +111,7 @@
     card.innerHTML =
       '<div class="result-head">' +
         '<div><div class="result-store">' + esc(source.store || "") + '</div><div class="result-sub">' +
-          esc(checkedLabel) + " · " + esc((source.kind || "").toUpperCase()) + ' · <span class="nw">' + esc(timeUtc) + "</span></div></div>" +
+          '<span class="sub-a">' + esc(checkedLabel) + '</span><span class="sub-dot"> · </span><span class="sub-b">' + esc((source.kind || "").toUpperCase()) + ' · <span class="nw">' + esc(timeUtc) + "</span></span></div></div>" +
         '<div class="score"><div><div class="score-num" style="color:' + color + '">' + score + '<span style="font-size:13px;color:var(--muted-2);font-weight:500">/100</span></div>' +
         '<div class="score-label">Feed health</div></div>' +
         '<div class="score-bar"><span style="width:' + score + "%;background:" + color + '"></span></div></div>' +

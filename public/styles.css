@@ -126,6 +126,10 @@ h1 {
 .result-store { font-weight: 600; font-size: 15.5px; overflow-wrap: anywhere; }
 .result-sub { color: var(--muted-2); font-size: 13.5px; margin-top: 2px; }
 .result-sub .nw { white-space: nowrap; }
+@media (max-width: 720px) {
+  .result-sub .sub-dot { display: none; }
+  .result-sub .sub-a, .result-sub .sub-b { display: block; }
+}
 .score { display: flex; align-items: center; gap: 12px; }
 .score-num { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .score-label { font-size: 12.5px; color: var(--muted-2); text-transform: uppercase; letter-spacing: .06em; }

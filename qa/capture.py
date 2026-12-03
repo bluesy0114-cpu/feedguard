@@ -19,10 +19,11 @@ async def run():
         await page.wait_for_timeout(400)
         card = await page.query_selector("#result-card")
         await card.screenshot(path=f"{OUT}/390-result-card.png")
-        # scroll to a row with an issue and capture the viewport
-        await page.evaluate("document.querySelector('#result-card').scrollIntoView()")
-        await page.wait_for_timeout(300)
+        # what the visitor sees right after the scan (the page scrolls itself)
+        await page.wait_for_timeout(900)
         await page.screenshot(path=f"{OUT}/390-result-viewport.png")
+        head = await page.query_selector(".result-head")
+        await head.screenshot(path=f"{OUT}/390-result-head.png")
         await ctx.close()
 
         ctx2 = await browser.new_context(viewport={"width": 1280, "height": 900})

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fixture for FeedGuard's XML path. Products live on a real public store so a scan
+     exercises end-to-end behaviour: one clean row, a price mismatch, a stock mismatch
+     and a dead landing page. Never use it as a real feed. -->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>FeedGuard test feed</title>
+    <link>https://allbirds.com</link>
+    <description>Four products, three of them wrong on purpose.</description>
+
+    <item>
+      <g:id>fg-test-clean</g:id>
+      <title>Men's Wool Runner - Natural Grey (Light Grey Sole)</title>
+      <link>https://allbirds.com/products/mens-wool-runners</link>
+      <g:price>110.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+      <g:image_link>https://allbirds.com/cdn/shop/files/wool-runner.jpg</g:image_link>
+      <g:gtin>0194869000001</g:gtin>
+    </item>
+
+    <item>
+      <g:id>fg-test-price</g:id>
+      <title>Men's Tree Runner NZ - Shadow Blue (Natural White Sole)</title>
+      <link>https://allbirds.com/products/mens-tree-runner-nz-shadow-blue-natural-white-sole</link>
+      <g:price>99.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+      <g:image_link>https://allbirds.com/cdn/shop/files/tree-runner-nz.jpg</g:image_link>
+      <g:gtin>0194869000002</g:gtin>
+    </item>
+
+    <item>
+      <g:id>fg-test-stock</g:id>
+      <title>Anytime Ankle Sock - Medium Grey</title>
+      <link>https://allbirds.com/products/anytime-ankle-sock-medium-grey</link>
+      <g:price>16.00 USD</g:price>
+      <g:availability>out of stock</g:availability>
+      <g:image_link>https://allbirds.com/cdn/shop/files/ankle-sock.jpg</g:image_link>
+      <g:gtin>0194869000003</g:gtin>
+    </item>
+
+    <item>
+      <g:id>fg-test-404</g:id>
+      <title>Discontinued Trail Runner</title>
+      <link>https://allbirds.com/products/feedguard-fixture-deleted-product</link>
+      <g:price>145.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+      <g:image_link>https://allbirds.com/cdn/shop/files/trail.jpg</g:image_link>
+      <g:gtin>0194869000004</g:gtin>
+    </item>
+  </channel>
+</rss>

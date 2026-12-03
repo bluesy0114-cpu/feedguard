@@ -47,8 +47,11 @@ Export before the 90-day scan-log cleanup if the numbers are ever needed for rep
 
 ## Limits (free tier)
 
-- Workers free: 100k requests/day, 50 subrequests per request. One scan uses at most 11
-  (one feed + ten pages), so about 4,000 scans/day fit before the subrequest budget matters.
+- Workers free: 100k requests/day, 50 subrequests per request, 10ms CPU per request. One scan
+  uses at most 11 subrequests (one feed + ten pages), so the subrequest budget allows about
+  4,000 scans/day. The tighter limit is CPU: parsing a 250-product feed plus ten large product
+  pages measured comfortably inside 10ms in testing, but a scan of very heavy pages could trip
+  error 1102. Workers Paid ($5/month) lifts it if that starts happening.
 - D1 free: 5M row reads/day, 100k row writes/day, 5GB. A scan writes one log row.
 - No cron yet. Daily monitoring arrives with the paid plan.
 
